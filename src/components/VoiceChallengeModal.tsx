@@ -405,11 +405,8 @@ export const VoiceChallengeModal: React.FC<VoiceChallengeModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-base font-black text-white uppercase tracking-tight font-sans">
-                  {t.voiceChallenge} · Laboratoire Vocal
-                </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold">
-                  SPEECH RECOGNITION
+                <span className="text-base font-bold text-white tracking-tight font-sans">
+                  {t.voiceChallenge || 'Atelier oral & prononciation'}
                 </span>
               </div>
               <p className="text-xs text-slate-400">

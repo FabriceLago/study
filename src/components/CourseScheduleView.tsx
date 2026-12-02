@@ -244,12 +244,12 @@ export const CourseScheduleView: React.FC<CourseScheduleViewProps> = ({
         {/* Right Column: Flashcards Review Guide with Multilingual Support */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-cyan-400" />
+            <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Fiches & Woordenlijsten</span>
             </h3>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-cyan-400 font-mono bg-[#070919] px-2 py-0.5 rounded border border-slate-800">
+              <span className="text-xs text-slate-600 dark:text-slate-400 font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
                 {filteredFlashcards.length} fiches
               </span>
               {onOpenPrint && (
@@ -258,7 +258,7 @@ export const CourseScheduleView: React.FC<CourseScheduleViewProps> = ({
                     soundEngine.playClick();
                     onOpenPrint();
                   }}
-                  className="px-2.5 py-1 text-xs font-semibold text-white bg-[#0A26E6] hover:bg-[#1F3BF5] rounded-lg shadow-[0_0_12px_rgba(10,38,230,0.35)] transition-all flex items-center gap-1 active:scale-95"
+                  className="px-2.5 py-1 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 rounded-lg transition-colors flex items-center gap-1 active:scale-95 shadow-xs"
                   title="Imprimer les fiches de révision de poche (à plier et découper)"
                 >
                   <span>🖨️</span>

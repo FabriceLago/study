@@ -592,12 +592,14 @@ export default function App() {
             />
           ) : (
             <>
-              {/* Tab 1: Plan de la Plateforme (The Main Mountain Expedition Map from the image) */}
+              {/* Tab 1: Plan de la Plateforme (Dashboard d'apprentissage sobre) */}
               {currentTab === 'plan' && (
                 <PlatformPlanView
                   challenges={challenges}
                   archipelago={archipelago}
                   cities={CITIES_BY_SUBJECT}
+                  selectedStudyLanguage={studyLanguage}
+                  onSelectStudyLanguage={handleSelectStudyLanguage}
                   onSelectChallenge={(chal) => setActiveChallenge(chal)}
                   onOpenCity={(cityId) => {
                     handleSelectCity(cityId);
@@ -702,35 +704,27 @@ export default function App() {
           )}
         </main>
 
-        {/* Global Footer in CS2 Esports style */}
-        <footer className="border-t border-[#222533] bg-[#10121A] px-4 py-4 text-center text-xs text-slate-400">
+        {/* Global Sober Academic Footer */}
+        <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="font-black text-white tracking-tight">STUDY</span>
-              <span className="text-emerald-400 font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 font-bold uppercase">
-                Esports & Academy
-              </span>
-              <span className="text-slate-600">·</span>
-              <span className="text-slate-400">Saison 1 : Expédition des Rangs</span>
+              <span className="font-bold text-slate-900 dark:text-white">Study</span>
+              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <span>Plateforme d’apprentissage & de révision des langues</span>
             </div>
 
-            <div className="flex items-center gap-2.5 text-slate-400 font-medium flex-wrap justify-center text-[11px] font-mono">
-              <span className="text-emerald-400">🇳🇱 Néerlandais</span>
-              <span className="text-slate-700">·</span>
-              <span className="text-cyan-400">Français</span>
-              <span className="text-slate-700">·</span>
-              <span className="text-emerald-400">Sciences</span>
-              <span className="text-slate-700">·</span>
-              <span className="text-blue-400">Maths</span>
-              <span className="text-slate-700">·</span>
-              <span className="text-purple-400">Histoire</span>
-              <span className="text-slate-700">·</span>
-              <span className="text-teal-400">Code</span>
+            <div className="flex items-center gap-3 text-slate-600 dark:text-slate-400 font-medium text-xs flex-wrap justify-center">
+              <span>🇳🇱 Néerlandais</span>
+              <span>·</span>
+              <span>🇬🇧 Anglais</span>
+              <span>·</span>
+              <span>🇪🇸 Espagnol</span>
+              <span>·</span>
+              <span>🇫🇷 Français</span>
             </div>
 
-            <div className="font-mono text-[10px] text-emerald-400 flex items-center gap-1.5 font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Saison 1 Active</span>
+            <div className="text-xs text-slate-400 dark:text-slate-500">
+              6 matières fondamentales
             </div>
           </div>
         </footer>
@@ -770,35 +764,6 @@ export default function App() {
       <MentorsModal
         isOpen={isMentorsOpen}
         onClose={() => setIsMentorsOpen(false)}
-      />
-
-      {/* Kid-Friendly Interactive Guide & Daily Mission for 10-year olds */}
-      <InteractiveGuide
-        onStartQuest={(challengeId) => {
-          const chal = challenges.find((c) => c.id === challengeId);
-          if (chal) {
-            setActiveChallenge(chal);
-          }
-        }}
-        onOpenCity={(cityId) => {
-          handleSelectCity(cityId);
-          setCurrentTab('city');
-        }}
-        onOpenJournal={() => setIsJournalOpen(true)}
-        onOpenMentors={() => setIsMentorsOpen(true)}
-      />
-
-      {/* Interactive Animal Companion Widget */}
-      <CompanionWidget
-        flowers={archipelago.flowers}
-        onFeedCompanion={(cost) => {
-          if (archipelago.flowers < cost) return false;
-          setArchipelago((prev) => ({
-            ...prev,
-            flowers: prev.flowers - cost,
-          }));
-          return true;
-        }}
       />
 
       {/* Official Graduation Certificate Modal */}

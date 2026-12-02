@@ -293,15 +293,12 @@ export const EsportDuelModal: React.FC<EsportDuelModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-base font-black text-white uppercase tracking-tight font-sans">
-                  {t.duel1v1} · Arène Matchmaking
-                </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold">
-                  Saison 1 Émeraude
+                <span className="text-base font-bold text-white tracking-tight font-sans">
+                  {t.duel1v1 || 'Quiz révision à deux'}
                 </span>
               </div>
               <p className="text-xs text-slate-400">
-                5 rounds éclairs de rapidité : vocabulaire néerlandais, calcul mental & orthographe.
+                5 questions rapides pour tester vos réflexes, le vocabulaire et les notions clés.
               </p>
             </div>
           </div>

@@ -1,6 +1,6 @@
 {
   "name": "Study",
-  "description": "Study : Arène d'apprentissage et quêtes éducatives inspirées de l'e-sport. Réviser, pratiquer les langues et gravir les échelons du savoir.",
+  "description": "Study : Plateforme d'apprentissage et de révision des langues et des matières scolaires. Révisez sereinement, pratiquez le néerlandais, l'anglais, l'espagnol et le français.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
